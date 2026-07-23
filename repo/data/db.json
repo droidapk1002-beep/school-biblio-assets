@@ -1,0 +1,1523 @@
+{
+  "meta": {
+    "siteName": "School-Biblio",
+    "version": "1.0.0",
+    "country": "Algérie"
+  },
+  "levels": [
+    {
+      "id": "prescolaire",
+      "name": {
+        "fr": "Préscolaire",
+        "ar": "تحضيري",
+        "en": "Preschool"
+      },
+      "years": [
+        {
+          "id": "presco",
+          "name": {
+            "fr": "Préscolaire",
+            "ar": "السنة التحضيرية",
+            "en": "Preschool"
+          }
+        }
+      ]
+    },
+    {
+      "id": "primaire",
+      "name": {
+        "fr": "Primaire",
+        "ar": "ابتدائي",
+        "en": "Primary"
+      },
+      "years": [
+        {
+          "id": "p1",
+          "name": {
+            "fr": "1ère année primaire",
+            "ar": "السنة الأولى ابتدائي",
+            "en": "1st Year Primary"
+          }
+        },
+        {
+          "id": "p2",
+          "name": {
+            "fr": "2ème année primaire",
+            "ar": "السنة الثانية ابتدائي",
+            "en": "2nd Year Primary"
+          }
+        },
+        {
+          "id": "p3",
+          "name": {
+            "fr": "3ème année primaire",
+            "ar": "السنة الثالثة ابتدائي",
+            "en": "3rd Year Primary"
+          }
+        },
+        {
+          "id": "p4",
+          "name": {
+            "fr": "4ème année primaire",
+            "ar": "السنة الرابعة ابتدائي",
+            "en": "4th Year Primary"
+          }
+        },
+        {
+          "id": "p5",
+          "name": {
+            "fr": "5ème année primaire",
+            "ar": "السنة الخامسة ابتدائي",
+            "en": "5th Year Primary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "moyen",
+      "name": {
+        "fr": "Moyen",
+        "ar": "متوسط",
+        "en": "Middle School"
+      },
+      "years": [
+        {
+          "id": "m1",
+          "name": {
+            "fr": "1ère année moyenne",
+            "ar": "السنة الأولى متوسط",
+            "en": "1st Year Middle"
+          }
+        },
+        {
+          "id": "m2",
+          "name": {
+            "fr": "2ème année moyenne",
+            "ar": "السنة الثانية متوسط",
+            "en": "2nd Year Middle"
+          }
+        },
+        {
+          "id": "m3",
+          "name": {
+            "fr": "3ème année moyenne",
+            "ar": "السنة الثالثة متوسط",
+            "en": "3rd Year Middle"
+          }
+        },
+        {
+          "id": "m4",
+          "name": {
+            "fr": "4ème année moyenne (BEM)",
+            "ar": "السنة الرابعة متوسط (شهادة التعليم المتوسط)",
+            "en": "4th Year Middle (BEM)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "secondaire",
+      "name": {
+        "fr": "Secondaire",
+        "ar": "ثانوي",
+        "en": "Secondary"
+      },
+      "years": [
+        {
+          "id": "s1",
+          "name": {
+            "fr": "1ère année secondaire",
+            "ar": "السنة الأولى ثانوي",
+            "en": "1st Year Secondary"
+          }
+        },
+        {
+          "id": "s2",
+          "name": {
+            "fr": "2ème année secondaire",
+            "ar": "السنة الثانية ثانوي",
+            "en": "2nd Year Secondary"
+          }
+        },
+        {
+          "id": "s3",
+          "name": {
+            "fr": "3ème année secondaire (BAC)",
+            "ar": "السنة الثالثة ثانوي (البكالوريا)",
+            "en": "3rd Year Secondary (BAC)"
+          }
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "general",
+      "name": {
+        "fr": "Tronc commun",
+        "ar": "جذع مشترك",
+        "en": "Common Core"
+      },
+      "appliesTo": [
+        "s1"
+      ]
+    },
+    {
+      "id": "sciences",
+      "name": {
+        "fr": "Sciences Expérimentales",
+        "ar": "علوم تجريبية",
+        "en": "Experimental Sciences"
+      },
+      "appliesTo": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "math",
+      "name": {
+        "fr": "Mathématiques",
+        "ar": "رياضيات",
+        "en": "Mathematics"
+      },
+      "appliesTo": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "techno",
+      "name": {
+        "fr": "Technique Mathématique",
+        "ar": "تقني رياضي",
+        "en": "Technical Mathematics"
+      },
+      "appliesTo": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "gestion",
+      "name": {
+        "fr": "Gestion et Économie",
+        "ar": "تسيير واقتصاد",
+        "en": "Management & Economics"
+      },
+      "appliesTo": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "lettres",
+      "name": {
+        "fr": "Lettres et Philosophie",
+        "ar": "آداب وفلسفة",
+        "en": "Literature & Philosophy"
+      },
+      "appliesTo": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "langues",
+      "name": {
+        "fr": "Langues Étrangères",
+        "ar": "لغات أجنبية",
+        "en": "Foreign Languages"
+      },
+      "appliesTo": [
+        "s2",
+        "s3"
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "math",
+      "name": {
+        "fr": "Mathématiques",
+        "ar": "الرياضيات",
+        "en": "Mathematics"
+      },
+      "icon": "calculator",
+      "color": "#1f6f50"
+    },
+    {
+      "id": "physique",
+      "name": {
+        "fr": "Sciences Physiques",
+        "ar": "العلوم الفيزيائية",
+        "en": "Physics & Chemistry"
+      },
+      "icon": "atom",
+      "color": "#b5472b"
+    },
+    {
+      "id": "svt",
+      "name": {
+        "fr": "Sciences Naturelles",
+        "ar": "علوم الطبيعة والحياة",
+        "en": "Natural Sciences"
+      },
+      "icon": "leaf",
+      "color": "#2f7a3a"
+    },
+    {
+      "id": "francais",
+      "name": {
+        "fr": "Français",
+        "ar": "اللغة الفرنسية",
+        "en": "French"
+      },
+      "icon": "book",
+      "color": "#2c5b8a"
+    },
+    {
+      "id": "arabe",
+      "name": {
+        "fr": "Arabe",
+        "ar": "اللغة العربية",
+        "en": "Arabic"
+      },
+      "icon": "feather",
+      "color": "#8a6d2c"
+    },
+    {
+      "id": "anglais",
+      "name": {
+        "fr": "Anglais",
+        "ar": "اللغة الإنجليزية",
+        "en": "English"
+      },
+      "icon": "globe",
+      "color": "#5a3c8a"
+    },
+    {
+      "id": "histoire-geo",
+      "name": {
+        "fr": "Histoire-Géographie",
+        "ar": "التاريخ والجغرافيا",
+        "en": "History & Geography"
+      },
+      "icon": "map",
+      "color": "#9c5b1f"
+    },
+    {
+      "id": "philosophie",
+      "name": {
+        "fr": "Philosophie",
+        "ar": "الفلسفة",
+        "en": "Philosophy"
+      },
+      "icon": "lightbulb",
+      "color": "#6b2c5a"
+    },
+    {
+      "id": "education-islamique",
+      "name": {
+        "fr": "Éducation Islamique",
+        "ar": "التربية الإسلامية",
+        "en": "Islamic Education"
+      },
+      "icon": "moon",
+      "color": "#1f7a6f"
+    },
+    {
+      "id": "education-civique",
+      "name": {
+        "fr": "Éducation Civique",
+        "ar": "التربية المدنية",
+        "en": "Civic Education"
+      },
+      "icon": "shield",
+      "color": "#3a5f8a"
+    },
+    {
+      "id": "informatique",
+      "name": {
+        "fr": "Informatique",
+        "ar": "المعلوماتية",
+        "en": "Computer Science"
+      },
+      "icon": "cpu",
+      "color": "#1f5f7a"
+    }
+  ],
+  "documentTypes": [
+    {
+      "id": "cours",
+      "name": {
+        "fr": "Cours",
+        "ar": "دروس",
+        "en": "Lessons"
+      }
+    },
+    {
+      "id": "exercices",
+      "name": {
+        "fr": "Exercices",
+        "ar": "تمارين",
+        "en": "Exercises"
+      }
+    },
+    {
+      "id": "devoir",
+      "name": {
+        "fr": "Devoir",
+        "ar": "فرض",
+        "en": "Test (Devoir)"
+      }
+    },
+    {
+      "id": "composition",
+      "name": {
+        "fr": "Composition",
+        "ar": "اختبار الفصل (Composition)",
+        "en": "Term Exam (Composition)"
+      }
+    },
+    {
+      "id": "examens",
+      "name": {
+        "fr": "Examens",
+        "ar": "اختبارات",
+        "en": "Exams"
+      }
+    },
+    {
+      "id": "corriges",
+      "name": {
+        "fr": "Corrigés",
+        "ar": "تصحيح",
+        "en": "Corrections"
+      }
+    },
+    {
+      "id": "resumes",
+      "name": {
+        "fr": "Résumés",
+        "ar": "ملخصات",
+        "en": "Summaries"
+      }
+    },
+    {
+      "id": "bac-bem",
+      "name": {
+        "fr": "Sujets BAC / BEM",
+        "ar": "مواضيع البكالوريا والتعليم المتوسط",
+        "en": "BAC / BEM Subjects"
+      }
+    }
+  ],
+  "wilayas": [
+    {
+      "code": "01",
+      "name": {
+        "fr": "Adrar",
+        "ar": "أدرار",
+        "en": "Adrar"
+      }
+    },
+    {
+      "code": "02",
+      "name": {
+        "fr": "Chlef",
+        "ar": "الشلف",
+        "en": "Chlef"
+      }
+    },
+    {
+      "code": "03",
+      "name": {
+        "fr": "Laghouat",
+        "ar": "الأغواط",
+        "en": "Laghouat"
+      }
+    },
+    {
+      "code": "04",
+      "name": {
+        "fr": "Oum El Bouaghi",
+        "ar": "أم البواقي",
+        "en": "Oum El Bouaghi"
+      }
+    },
+    {
+      "code": "05",
+      "name": {
+        "fr": "Batna",
+        "ar": "باتنة",
+        "en": "Batna"
+      }
+    },
+    {
+      "code": "06",
+      "name": {
+        "fr": "Béjaïa",
+        "ar": "بجاية",
+        "en": "Béjaïa"
+      }
+    },
+    {
+      "code": "07",
+      "name": {
+        "fr": "Biskra",
+        "ar": "بسكرة",
+        "en": "Biskra"
+      }
+    },
+    {
+      "code": "08",
+      "name": {
+        "fr": "Béchar",
+        "ar": "بشار",
+        "en": "Béchar"
+      }
+    },
+    {
+      "code": "09",
+      "name": {
+        "fr": "Blida",
+        "ar": "البليدة",
+        "en": "Blida"
+      }
+    },
+    {
+      "code": "10",
+      "name": {
+        "fr": "Bouira",
+        "ar": "البويرة",
+        "en": "Bouira"
+      }
+    },
+    {
+      "code": "11",
+      "name": {
+        "fr": "Tamanrasset",
+        "ar": "تمنراست",
+        "en": "Tamanrasset"
+      }
+    },
+    {
+      "code": "12",
+      "name": {
+        "fr": "Tébessa",
+        "ar": "تبسة",
+        "en": "Tébessa"
+      }
+    },
+    {
+      "code": "13",
+      "name": {
+        "fr": "Tlemcen",
+        "ar": "تلمسان",
+        "en": "Tlemcen"
+      }
+    },
+    {
+      "code": "14",
+      "name": {
+        "fr": "Tiaret",
+        "ar": "تيارت",
+        "en": "Tiaret"
+      }
+    },
+    {
+      "code": "15",
+      "name": {
+        "fr": "Tizi Ouzou",
+        "ar": "تيزي وزو",
+        "en": "Tizi Ouzou"
+      }
+    },
+    {
+      "code": "16",
+      "name": {
+        "fr": "Alger",
+        "ar": "الجزائر",
+        "en": "Alger"
+      }
+    },
+    {
+      "code": "17",
+      "name": {
+        "fr": "Djelfa",
+        "ar": "الجلفة",
+        "en": "Djelfa"
+      }
+    },
+    {
+      "code": "18",
+      "name": {
+        "fr": "Jijel",
+        "ar": "جيجل",
+        "en": "Jijel"
+      }
+    },
+    {
+      "code": "19",
+      "name": {
+        "fr": "Sétif",
+        "ar": "سطيف",
+        "en": "Sétif"
+      }
+    },
+    {
+      "code": "20",
+      "name": {
+        "fr": "Saïda",
+        "ar": "سعيدة",
+        "en": "Saïda"
+      }
+    },
+    {
+      "code": "21",
+      "name": {
+        "fr": "Skikda",
+        "ar": "سكيكدة",
+        "en": "Skikda"
+      }
+    },
+    {
+      "code": "22",
+      "name": {
+        "fr": "Sidi Bel Abbès",
+        "ar": "سيدي بلعباس",
+        "en": "Sidi Bel Abbès"
+      }
+    },
+    {
+      "code": "23",
+      "name": {
+        "fr": "Annaba",
+        "ar": "عنابة",
+        "en": "Annaba"
+      }
+    },
+    {
+      "code": "24",
+      "name": {
+        "fr": "Guelma",
+        "ar": "قالمة",
+        "en": "Guelma"
+      }
+    },
+    {
+      "code": "25",
+      "name": {
+        "fr": "Constantine",
+        "ar": "قسنطينة",
+        "en": "Constantine"
+      }
+    },
+    {
+      "code": "26",
+      "name": {
+        "fr": "Médéa",
+        "ar": "المدية",
+        "en": "Médéa"
+      }
+    },
+    {
+      "code": "27",
+      "name": {
+        "fr": "Mostaganem",
+        "ar": "مستغانم",
+        "en": "Mostaganem"
+      }
+    },
+    {
+      "code": "28",
+      "name": {
+        "fr": "M'Sila",
+        "ar": "المسيلة",
+        "en": "M'Sila"
+      }
+    },
+    {
+      "code": "29",
+      "name": {
+        "fr": "Mascara",
+        "ar": "معسكر",
+        "en": "Mascara"
+      }
+    },
+    {
+      "code": "30",
+      "name": {
+        "fr": "Ouargla",
+        "ar": "ورقلة",
+        "en": "Ouargla"
+      }
+    },
+    {
+      "code": "31",
+      "name": {
+        "fr": "Oran",
+        "ar": "وهران",
+        "en": "Oran"
+      }
+    },
+    {
+      "code": "32",
+      "name": {
+        "fr": "El Bayadh",
+        "ar": "البيض",
+        "en": "El Bayadh"
+      }
+    },
+    {
+      "code": "33",
+      "name": {
+        "fr": "Illizi",
+        "ar": "إليزي",
+        "en": "Illizi"
+      }
+    },
+    {
+      "code": "34",
+      "name": {
+        "fr": "Bordj Bou Arréridj",
+        "ar": "برج بوعريريج",
+        "en": "Bordj Bou Arréridj"
+      }
+    },
+    {
+      "code": "35",
+      "name": {
+        "fr": "Boumerdès",
+        "ar": "بومرداس",
+        "en": "Boumerdès"
+      }
+    },
+    {
+      "code": "36",
+      "name": {
+        "fr": "El Tarf",
+        "ar": "الطارف",
+        "en": "El Tarf"
+      }
+    },
+    {
+      "code": "37",
+      "name": {
+        "fr": "Tindouf",
+        "ar": "تندوف",
+        "en": "Tindouf"
+      }
+    },
+    {
+      "code": "38",
+      "name": {
+        "fr": "Tissemsilt",
+        "ar": "تيسمسيلت",
+        "en": "Tissemsilt"
+      }
+    },
+    {
+      "code": "39",
+      "name": {
+        "fr": "El Oued",
+        "ar": "الوادي",
+        "en": "El Oued"
+      }
+    },
+    {
+      "code": "40",
+      "name": {
+        "fr": "Khenchela",
+        "ar": "خنشلة",
+        "en": "Khenchela"
+      }
+    },
+    {
+      "code": "41",
+      "name": {
+        "fr": "Souk Ahras",
+        "ar": "سوق أهراس",
+        "en": "Souk Ahras"
+      }
+    },
+    {
+      "code": "42",
+      "name": {
+        "fr": "Tipaza",
+        "ar": "تيبازة",
+        "en": "Tipaza"
+      }
+    },
+    {
+      "code": "43",
+      "name": {
+        "fr": "Mila",
+        "ar": "ميلة",
+        "en": "Mila"
+      }
+    },
+    {
+      "code": "44",
+      "name": {
+        "fr": "Aïn Defla",
+        "ar": "عين الدفلى",
+        "en": "Aïn Defla"
+      }
+    },
+    {
+      "code": "45",
+      "name": {
+        "fr": "Naâma",
+        "ar": "النعامة",
+        "en": "Naâma"
+      }
+    },
+    {
+      "code": "46",
+      "name": {
+        "fr": "Aïn Témouchent",
+        "ar": "عين تموشنت",
+        "en": "Aïn Témouchent"
+      }
+    },
+    {
+      "code": "47",
+      "name": {
+        "fr": "Ghardaïa",
+        "ar": "غرداية",
+        "en": "Ghardaïa"
+      }
+    },
+    {
+      "code": "48",
+      "name": {
+        "fr": "Relizane",
+        "ar": "غليزان",
+        "en": "Relizane"
+      }
+    },
+    {
+      "code": "49",
+      "name": {
+        "fr": "Timimoun",
+        "ar": "تيميمون",
+        "en": "Timimoun"
+      }
+    },
+    {
+      "code": "50",
+      "name": {
+        "fr": "Bordj Badji Mokhtar",
+        "ar": "برج باجي مختار",
+        "en": "Bordj Badji Mokhtar"
+      }
+    },
+    {
+      "code": "51",
+      "name": {
+        "fr": "Ouled Djellal",
+        "ar": "أولاد جلال",
+        "en": "Ouled Djellal"
+      }
+    },
+    {
+      "code": "52",
+      "name": {
+        "fr": "Béni Abbès",
+        "ar": "بني عباس",
+        "en": "Béni Abbès"
+      }
+    },
+    {
+      "code": "53",
+      "name": {
+        "fr": "In Salah",
+        "ar": "عين صالح",
+        "en": "In Salah"
+      }
+    },
+    {
+      "code": "54",
+      "name": {
+        "fr": "In Guezzam",
+        "ar": "عين قزام",
+        "en": "In Guezzam"
+      }
+    },
+    {
+      "code": "55",
+      "name": {
+        "fr": "Touggourt",
+        "ar": "تقرت",
+        "en": "Touggourt"
+      }
+    },
+    {
+      "code": "56",
+      "name": {
+        "fr": "Djanet",
+        "ar": "جانت",
+        "en": "Djanet"
+      }
+    },
+    {
+      "code": "57",
+      "name": {
+        "fr": "El M'Ghair",
+        "ar": "المغير",
+        "en": "El M'Ghair"
+      }
+    },
+    {
+      "code": "58",
+      "name": {
+        "fr": "El Ménia",
+        "ar": "المنيعة",
+        "en": "El Ménia"
+      }
+    },
+    {
+      "code": "59",
+      "name": {
+        "fr": "Aflou",
+        "ar": "أفلو",
+        "en": "Aflou"
+      }
+    },
+    {
+      "code": "60",
+      "name": {
+        "fr": "Barika",
+        "ar": "بريكة",
+        "en": "Barika"
+      }
+    },
+    {
+      "code": "61",
+      "name": {
+        "fr": "El Kantara",
+        "ar": "القنطرة",
+        "en": "El Kantara"
+      }
+    },
+    {
+      "code": "62",
+      "name": {
+        "fr": "Bir El Ater",
+        "ar": "بئر العاتر",
+        "en": "Bir El Ater"
+      }
+    },
+    {
+      "code": "63",
+      "name": {
+        "fr": "El Aricha",
+        "ar": "العريشة",
+        "en": "El Aricha"
+      }
+    },
+    {
+      "code": "64",
+      "name": {
+        "fr": "Ksar Chellala",
+        "ar": "قصر الشلالة",
+        "en": "Ksar Chellala"
+      }
+    },
+    {
+      "code": "65",
+      "name": {
+        "fr": "Aïn Oussera",
+        "ar": "عين وسارة",
+        "en": "Aïn Oussera"
+      }
+    },
+    {
+      "code": "66",
+      "name": {
+        "fr": "Messaad",
+        "ar": "مسعد",
+        "en": "Messaad"
+      }
+    },
+    {
+      "code": "67",
+      "name": {
+        "fr": "Ksar El Boukhari",
+        "ar": "قصر البخاري",
+        "en": "Ksar El Boukhari"
+      }
+    },
+    {
+      "code": "68",
+      "name": {
+        "fr": "Bou Saâda",
+        "ar": "بوسعادة",
+        "en": "Bou Saâda"
+      }
+    },
+    {
+      "code": "69",
+      "name": {
+        "fr": "El Abiodh Sidi Cheikh",
+        "ar": "الأبيض سيدي الشيخ",
+        "en": "El Abiodh Sidi Cheikh"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-0001",
+      "title": {
+        "fr": "Thème 4 - Chapitre 1 - Mathématiques - Solution préparatoire ❌ 📅 2025",
+        "ar": "المحور الرابع - الفصل الأول - الرياضيات - الحل التحضيري ❌ 📅 2025",
+        "en": "Theme 4 - Chapter 1 - Mathematics - Preparatory Solution ❌ 📅 2025"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2025,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 4 - Chapitre 1 - Mathématiques - Solution préparatoire ❌ 📅 2025",
+        "ar": "المحور الرابع - الفصل الأول - الرياضيات - الحل التحضيري ❌ 📅 2025",
+        "en": "Theme 4 - Chapter 1 - Mathematics - Preparatory Solution ❌ 📅 2025"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "1.4 MB",
+      "previewUrl": "https://drive.google.com/file/d/1zzIpoLAs6LUgtc0S9XkZybswPXuvyqDI/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1zzIpoLAs6LUgtc0S9XkZybswPXuvyqDI&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/V0ZqUndySEhvNU5QRjErMW5ub0xiUT09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2025/dzexams-0ap-mathematiques-1506439.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0002",
+      "title": {
+        "fr": "Thème 3 - Chapitre 1 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور الثالث - الفصل الأول - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 3 - Chapter 1 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2023,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 3 - Chapitre 1 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور الثالث - الفصل الأول - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 3 - Chapter 1 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "206 KB",
+      "previewUrl": "https://drive.google.com/file/d/1hHaCY0BRX_mj0JnmXQ_egMwdZHw-Krin/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1hHaCY0BRX_mj0JnmXQ_egMwdZHw-Krin&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/Rmd1Vnd4WTlBUEJaU2FhMW9TbThTdz09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2023/dzexams-0ap-mathematiques-212049.pdf",
+      "host": "",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0003",
+      "title": {
+        "fr": "Thème 2 - Chapitre 1 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور الثاني - الفصل الأول - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 2 - Chapter 1 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2023,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 2 - Chapitre 1 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور الثاني - الفصل الأول - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 2 - Chapter 1 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "208 KB",
+      "previewUrl": "https://drive.google.com/file/d/1vfgg3Yo8RbTVRWHnJabES_8yrpe-A1XE/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1vfgg3Yo8RbTVRWHnJabES_8yrpe-A1XE&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/ZkhKM3A3SzIwUThtZ2lxZDZVeG5sQT09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2023/dzexams-0ap-mathematiques-105783.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0004",
+      "title": {
+        "fr": "Thème 1 - Chapitre 1 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور الأول - الفصل الأول - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 1 - Chapter 1 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2023,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 1 - Chapitre 1 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور الأول - الفصل الأول - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 1 - Chapter 1 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "126 KB",
+      "previewUrl": "https://drive.google.com/file/d/16QEM62Kwfxts2waVaEIz4nGJGZ54VpFx/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=16QEM62Kwfxts2waVaEIz4nGJGZ54VpFx&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/b1FDTVVpU3BZbGhZR2oxMnk1SmNnZz09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2023/dzexams-0ap-mathematiques-130134.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0005",
+      "title": {
+        "fr": "Thème 11 - Chapitre 2 - Mathématiques - Solution préparatoire ❌ 📅 2024",
+        "ar": "المحور الحادي عشر - الفصل الثاني - الرياضيات - الحل التحضيري ❌ 📅 2024",
+        "en": "Theme 11 - Chapter 2 - Mathematics - Preparatory solution ❌ 📅 2024"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2024,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 11 - Chapitre 2 - Mathématiques - Solution préparatoire ❌ 📅 2024",
+        "ar": "المحور الحادي عشر - الفصل الثاني - الرياضيات - الحل التحضيري ❌ 📅 2024",
+        "en": "Theme 11 - Chapter 2 - Mathematics - Preparatory solution ❌ 📅 2024"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "316 KB",
+      "previewUrl": "https://drive.google.com/file/d/1yLS-vhVbBCnawwRUSUUpSx2ccAXEMLSN/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1yLS-vhVbBCnawwRUSUUpSx2ccAXEMLSN&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/dFNGM3hqa2w1L3JpenpOKzlneGZmQT09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2024/dzexams-0ap-mathematiques-326865.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0006",
+      "title": {
+        "fr": "Thème 10 - Chapitre 2 - Mathématiques - Solution préparatoire ❌ 📅 2024",
+        "ar": "المحور العاشر - الفصل الثاني - الرياضيات - الحل التحضيري ❌ 📅 2024",
+        "en": "Theme 10 - Chapter 2 - Mathematics - Preparatory solution ❌ 📅 2024"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2024,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 10 - Chapitre 2 - Mathématiques - Solution préparatoire ❌ 📅 2024",
+        "ar": "المحور العاشر - الفصل الثاني - الرياضيات - الحل التحضيري ❌ 📅 2024",
+        "en": "Theme 10 - Chapter 2 - Mathematics - Preparatory solution ❌ 📅 2024"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "188 KB",
+      "previewUrl": "https://drive.google.com/file/d/1nR34hFOcoqezMxzH2tzm9Vzc623ZDBFY/view?usp=drive_link",
+      "downloadUrl": "https://drive.google.com/uc?id=1FoQmDADnSPbxaDJPuujuDZ_Z18w1zQRT&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/V3ZBYnN1YUJsQnA0M3FxTnE5Vmdidz09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2024/dzexams-0ap-mathematiques-193200.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0007",
+      "title": {
+        "fr": "Thème 9 - Chapitre 2 - Mathématiques - Solution préparatoire ❌ 📅 2024",
+        "ar": "المحور التاسع - الفصل الثاني - الرياضيات - الحل التحضيري ❌ 📅 2024",
+        "en": "Theme 9 - Chapter 2 - Mathematics - Preparatory solution ❌ 📅 2024"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2024,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 9 - Chapitre 2 - Mathématiques - Solution préparatoire ❌ 📅 2024",
+        "ar": "المحور التاسع - الفصل الثاني - الرياضيات - الحل التحضيري ❌ 📅 2024",
+        "en": "Theme 9 - Chapter 2 - Mathematics - Preparatory solution ❌ 📅 2024"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "194 KB",
+      "previewUrl": "https://drive.google.com/file/d/15GyXJRRNBZdvlvvcH40az3XEXTcPoIbL/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=15GyXJRRNBZdvlvvcH40az3XEXTcPoIbL&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/V1BMWW5MVzFIVW15SUVxUm5uWTdhdz09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2024/dzexams-0ap-mathematiques-200752.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0008",
+      "title": {
+        "fr": "Thème 8 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور الثامن - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 8 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2023,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 8 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور الثامن - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 8 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "371 KB",
+      "previewUrl": "https://drive.google.com/file/d/1Q6iaGVemKt587cXOKWUKZvZusiLWFGee/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1Q6iaGVemKt587cXOKWUKZvZusiLWFGee&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/K1FRWStkWWZURnh2ZGhDV3BsaDdGQT09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2023/dzexams-0ap-mathematiques-381167.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0009",
+      "title": {
+        "fr": "Thème 7 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور السابع - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 7 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2023,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 7 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور السابع - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 7 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "310 KB",
+      "previewUrl": "https://drive.google.com/file/d/1w84OyBMhj0dZbNXMji8JwQoVh98Ks36S/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1w84OyBMhj0dZbNXMji8JwQoVh98Ks36S&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/Y2FwMEFQYWw5ejVIbVFOQU5LNXZNZz09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2023/dzexams-0ap-mathematiques-318905.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0010",
+      "title": {
+        "fr": "Thème 6 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور السادس - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 6 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2023,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 6 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور السادس - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 6 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "385 KB",
+      "previewUrl": "https://drive.google.com/file/d/1Hbsnm3G6qGdDLPdU2SwNhG27I-V75flU/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1Hbsnm3G6qGdDLPdU2SwNhG27I-V75flU&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/Q2ZIVGMzOWNDaUJBYzY4ZlJ6ME1Gdz09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2023/dzexams-0ap-mathematiques-395704.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0011",
+      "title": {
+        "fr": "Thème 5 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2020",
+        "ar": "المحور الخامس - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2020",
+        "en": "Theme 5 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2020 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2020,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 5 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2020",
+        "ar": "المحور الخامس - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2020",
+        "en": "Theme 5 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2020 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "910 KB",
+      "previewUrl": "https://drive.google.com/file/d/1jxUOqp6iVRgjhCOT930tiwCa18zZXmBW/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1jxUOqp6iVRgjhCOT930tiwCa18zZXmBW&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/WjAvQXUxQkI3UTM3Z09rYzg1RmZ3Zz09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2020/dzexams-0ap-mathematiques-823273.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0012",
+      "title": {
+        "fr": "Thème 4 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2018",
+        "ar": "المحور الرابع - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2018",
+        "en": "Theme 4 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2018 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2018,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 4 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2018",
+        "ar": "المحور الرابع - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2018",
+        "en": "Theme 4 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2018 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "573 KB",
+      "previewUrl": "https://drive.google.com/file/d/1esadv2n7xvm4hQhh-HTHrNjBXC0a78kf/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1esadv2n7xvm4hQhh-HTHrNjBXC0a78kf&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/S0tTeGkzRlI5TlMwbDc5WGJJZFhzQT09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2018/dzexams-0ap-mathematiques-478360.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0013",
+      "title": {
+        "fr": "Thème 3 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2017",
+        "ar": "المحور الثالث - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2017",
+        "en": "Theme 3 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2017 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2017,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 3 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2017",
+        "ar": "المحور الثالث - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2017",
+        "en": "Theme 3 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2017 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "539 KB",
+      "previewUrl": "https://drive.google.com/file/d/1kf2Giabw0MFeMXxKNmg7QUEMjya14MsK/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1kf2Giabw0MFeMXxKNmg7QUEMjya14MsK&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/eHFtMkF6VFlENVdoZWdlem8rNzZ5QT09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2017/dzexams-0ap-mathematiques-443112.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0014",
+      "title": {
+        "fr": "Thème 2 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2015",
+        "ar": "المحور الثاني - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2015",
+        "en": "Theme 2 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2015 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2015,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 2 - Chapitre 2 - Mathématiques - Préparation de la solution ❌ 📅 2015",
+        "ar": "المحور الثاني - الفصل الثاني - الرياضيات - إعداد حل ❌ 📅 2015",
+        "en": "Theme 2 - Chapter 2 - Mathematics - Preparation of the ❌ 📅 2015 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "586 KB",
+      "previewUrl": "https://drive.google.com/file/d/1SiWGYycQZdHfGVfjV19YJsWmwTdyfP5E/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1SiWGYycQZdHfGVfjV19YJsWmwTdyfP5E&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/SjlqYjZvdmM5bXRtbDVGMGJqYzg0QT09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2015/dzexams-0ap-mathematiques-449930.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0015",
+      "title": {
+        "fr": "Thème 5 - Chapitre 3 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور الخامس - الفصل الثالث - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 5 - Chapter 3 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2023,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 5 - Chapitre 3 - Mathématiques - Préparation de la solution ❌ 📅 2023",
+        "ar": "المحور الخامس - الفصل الثالث - الرياضيات - إعداد حل ❌ 📅 2023",
+        "en": "Theme 5 - Chapter 3 - Mathematics - Preparation of the ❌ 📅 2023 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "325 KB",
+      "previewUrl": "https://drive.google.com/file/d/1xWxuGqUEnu2waz9UnWutekD3MoAOKHYj/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1xWxuGqUEnu2waz9UnWutekD3MoAOKHYj&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/b0d0d3M4QkZxWDBsS1AxT1J3MWFJdz09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2023/dzexams-0ap-mathematiques-334392.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0016",
+      "title": {
+        "fr": "Thème 4 - Chapitre 3 - Mathématiques - Préparation de la solution ❌ 📅 2018",
+        "ar": "المحور الرابع - الفصل الثالث - الرياضيات - إعداد حل ❌ 📅 2018",
+        "en": "Theme 4 - Chapter 3 - Mathematics - Preparation of the ❌ 📅 2018 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2018,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 4 - Chapitre 3 - Mathématiques - Préparation de la solution ❌ 📅 2018",
+        "ar": "المحور الرابع - الفصل الثالث - الرياضيات - إعداد حل ❌ 📅 2018",
+        "en": "Theme 4 - Chapter 3 - Mathematics - Preparation of the ❌ 📅 2018 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "584 KB",
+      "previewUrl": "https://drive.google.com/file/d/1vXVPwtENLg2Kfe3DkO7c3p2MODIkgvla/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1vXVPwtENLg2Kfe3DkO7c3p2MODIkgvla&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/MXFEcWZlQ21qWTZsYXEycVE0T1FHdz09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2018/dzexams-0ap-mathematiques-489808.pdf",
+      "host": "",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    },
+    {
+      "id": "doc-0017",
+      "title": {
+        "fr": "Thème 3 - Chapitre 3 - Mathématiques - Préparation de la solution ❌ 📅 2016",
+        "ar": "المحور 3 - الفصل 3 - الرياضيات - إعداد حل ❌ 📅 2016",
+        "en": "Theme 3 - Chapter 3 - Mathematics - Preparation of the ❌ 📅 2016 solution"
+      },
+      "level": "presco",
+      "stream": null,
+      "subject": "math",
+      "type": "devoir",
+      "year": 2016,
+      "trimestre": null,
+      "wilaya": null,
+      "description": {
+        "fr": "Thème 3 - Chapitre 3 - Mathématiques - Préparation de la solution ❌ 📅 2016",
+        "ar": "المحور 3 - الفصل 3 - الرياضيات - إعداد حل ❌ 📅 2016",
+        "en": "Theme 3 - Chapter 3 - Mathematics - Preparation of the ❌ 📅 2016 solution"
+      },
+      "fileType": "pdf",
+      "pages": 1,
+      "size": "4.3 MB",
+      "previewUrl": "https://drive.google.com/file/d/1M-4i1q_6VfY6GBADX6EQVH-4KbeCiUKl/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?id=1M-4i1q_6VfY6GBADX6EQVH-4KbeCiUKl&export=download",
+      "source": "dzexams",
+      "urlSource": "https://www.dzexams.com/ar/sujets/Y1lFeUhDbU43aW5QY1VTRWk1Nk04Zz09",
+      "urlPdf": "https://www.dzexams.com/uploads/sujets/sujets2016/dzexams-0ap-mathematiques-4429532.pdf",
+      "host": "drive",
+      "downloads": 0,
+      "rating": 0,
+      "tags": []
+    }
+  ],
+  "hidden": {
+    "docIds": [],
+    "levelIds": [],
+    "streamIds": [],
+    "subjectIds": [],
+    "documentTypeIds": []
+  }
+}
