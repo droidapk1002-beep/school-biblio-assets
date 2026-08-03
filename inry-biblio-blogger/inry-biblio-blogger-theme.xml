@@ -2761,8 +2761,8 @@ function confirmDeleteDoc(docId) {
   if (editingDocId === docId) resetDocForm();
 }
 
-async function tryFetchFileSize(url) { if (!url) return null; try { const res = await fetch(url, { method: 'HEAD' }); const len = res.headers.get('Content-Length'); if (len && parseInt(len) > 0) return formatFileSize(parseInt(len)); } catch {} return null; }
-async function tryFetchPageCount(url) { if (!url) return null; try { const res = await fetch(url, { headers: { Range: 'bytes=0-15360' } }); const text = await res.text(); const m = text.match(/\/Type\s*\/Pages[^>]*\/Count\s+(\d+)/); if (m && m[1]) { const c = parseInt(m[1], 10); if (c > 0 && c < 500) return c; } } catch {} return null; }
+function normalizePdfUrl(url) { const u = url.trim(); const gdMatch = u.match(/drive\.google\.com\/file\/d\/([^/?#&]+)/); if (gdMatch) return 'https://drive.google.com/uc?export=download&id=' + gdMatch[1]; return u; }
+async function detectPdfMeta(url) { if (!url || !url.trim()) return null; const target = normalizePdfUrl(url); let bytes = null; try { const headRes = await fetch(target, { method: 'HEAD', signal: AbortSignal.timeout(15000) }); const len = headRes.headers.get('Content-Length'); if (len && parseInt(len, 10) > 0) bytes = parseInt(len, 10); } catch {} let pages = 0; try { const res = await fetch(target, { signal: AbortSignal.timeout(25000) }); if (res.ok) { const buf = await res.arrayBuffer(); if (!bytes) bytes = buf.byteLength; if (buf.byteLength >= 5 && new TextDecoder('latin1').decode(buf.slice(0, 5)) === '%PDF-') { try { const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/legacy/build/pdf.min.mjs'); const doc = await pdfjs.getDocument({ data: buf, disableWorker: true, isEvalSupported: false }).promise; if (doc && typeof doc.numPages === 'number' && doc.numPages > 0) pages = doc.numPages; if (typeof doc.destroy === 'function') doc.destroy(); } catch { const text = new TextDecoder('latin1').decode(buf.slice(0, 16384)); const m = text.match(/\/Type\s*\/Pages[^>]*\/Count\s+(\d+)/); if (m && m[1]) { const c = parseInt(m[1], 10); if (c > 0 && c < 500) pages = c; } } } } } catch {} if (!bytes) return null; return { size: formatFileSize(bytes), pages }; }
 function formatFileSize(bytes) { if (bytes < 1024) return bytes + ' B'; if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB'; if (bytes < 1073741824) return (bytes / 1048576).toFixed(1) + ' MB'; return (bytes / 1073741824).toFixed(1) + ' GB'; }
 
 async function translateText(text, targetLang) { if (!text.trim()) return ''; try { const res = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 500)) + '&langpair=fr|' + targetLang); const data = await res.json(); return data.responseData?.translatedText || text; } catch { return text; } }
@@ -2788,10 +2788,10 @@ function wireDocManagerEvents() {
   const downloadUrl = document.getElementById('doc-form-download-url');
   const sizeField = document.getElementById('doc-form-size');
   const pagesField = document.getElementById('doc-form-pages');
-  async function tryAutoFetchFromUrl(url) { if (!url) return; if (!sizeField.value) { const size = await tryFetchFileSize(url); if (size) sizeField.value = size; } if (!pagesField.value) { const pages = await tryFetchPageCount(url); if (pages) pagesField.value = pages; } }
-  [previewUrl, downloadUrl].forEach(field => { if (!field) return; field.addEventListener('paste', () => { setTimeout(() => tryAutoFetchFromUrl(field.value.trim()), 100); }); field.addEventListener('input', () => { if (field.value.trim()) setTimeout(() => tryAutoFetchFromUrl(field.value.trim()), 300); }); });
+  async function tryAutoFetchFromUrl(url) { if (!url) return; const meta = await detectPdfMeta(url); if (!meta) return; if (!sizeField.value && meta.size) sizeField.value = meta.size; if (!pagesField.value && meta.pages > 0) pagesField.value = String(meta.pages); }
+  [previewUrl, downloadUrl].forEach(field => { if (!field) return; field.addEventListener('paste', () => { setTimeout(() => tryAutoFetchFromUrl(field.value.trim()), 100); }); field.addEventListener('input', () => { if (field.value.trim()) setTimeout(() => tryAutoFetchFromUrl(field.value.trim()), 300); }); field.addEventListener('blur', () => { if (!sizeField.value || !pagesField.value) tryAutoFetchFromUrl(field.value.trim()); }); });
   document.querySelectorAll('#doc-form input, #doc-form textarea').forEach(el => { el.addEventListener('keydown', (e) => { if (e.key === 'Tab' && !el.value && el.placeholder) el.value = el.placeholder; }); });
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const tFr = document.getElementById('doc-form-title-fr').value.trim();
     const tAr = document.getElementById('doc-form-title-ar').value.trim();
@@ -2799,6 +2799,7 @@ function wireDocManagerEvents() {
     const pUrl = document.getElementById('doc-form-preview-url').value.trim();
     const dUrl = document.getElementById('doc-form-download-url').value.trim();
     if (!tFr || !pUrl || !dUrl) { showToast(t('admin.requiredFieldsMissing')); return; }
+    if (!sizeField.value || !pagesField.value) await tryAutoFetchFromUrl(pUrl || dUrl);
     const id = editingDocId || nextDocId(APP.db.documents);
     const existing = editingDocId ? APP.db.documents.find(d => d.id === editingDocId) : null;
     const existingPending = editingDocId && !existing ? getPendingDocs().find(d => d.id === editingDocId) : null;
