@@ -631,10 +631,10 @@ function openDocFormForEdit(docId) {
     const currentPages = doc.pages || '';
     const currentSize = doc.size || '';
     if (!sizeField.value || sizeField.value === '—' || !currentSize || currentSize === '—') {
-      tryFetchFileSize(previewUrl).then(s => { if (s && !sizeField.value) sizeField.value = s; });
+      detectPdfMeta(previewUrl).then(meta => { if (meta && meta.size && !sizeField.value) sizeField.value = meta.size; });
     }
     if (!pagesField.value || pagesField.value === '—' || !currentPages || currentPages === '—') {
-      tryFetchPageCount(previewUrl).then(p => { if (p && !pagesField.value) pagesField.value = String(p); });
+      detectPdfMeta(previewUrl).then(meta => { if (meta && meta.pages > 0 && !pagesField.value) pagesField.value = String(meta.pages); });
     }
   }
 
@@ -680,28 +680,74 @@ function confirmDeleteDoc(docId) {
   if (editingDocId === docId) resetDocForm();
 }
 
-async function tryFetchFileSize(url) {
-  if (!url) return null;
-  try {
-    const res = await fetch(url, { method: 'HEAD' });
-    const len = res.headers.get('Content-Length');
-    if (len && parseInt(len) > 0) return formatFileSize(parseInt(len));
-  } catch { /* ignore CORS/network errors */ }
-  return null;
+// Détection best-effort (taille + nombre de pages réel) d'un PDF depuis son URL, 100 % côté
+// navigateur (aucun backend). Google Drive : l'URL de téléchargement uc?export=download
+// renvoie 403 aux fetchs cross-origin du navigateur, donc on lit la taille RÉELLE du fichier
+// dans la page viewer (/preview, lisible en CORS) via itemJson. Les pages d'un PDF Drive ne
+// sont pas comptables côté navigateur (téléchargement bloqué) : pages vaut 0. Sinon : HEAD
+// pour la taille puis téléchargement + pdfjs-dist (CDN) pour les pages, avec repli sur le
+// /Count de l'en-tête du PDF. pages vaut 0 si le comptage a échoué (jamais d'estimation).
+function normalizePdfUrl(url) {
+  const u = url.trim();
+  const gdMatch = u.match(/drive\.google\.com\/file\/d\/([^/?#&]+)/);
+  if (gdMatch) return 'https://drive.google.com/uc?export=download&id=' + gdMatch[1];
+  return u;
 }
 
-async function tryFetchPageCount(url) {
-  if (!url) return null;
+function extractDriveSizeFromViewerHtml(html) {
+  const item = html.match(/itemJson:\s*\[([\s\S]*?)\]\s*\};/);
+  if (!item) return null;
+  const sizeMatch = item[1].match(/\[null,null,"(\d+)"\]/);
+  if (!sizeMatch) return null;
+  const bytes = parseInt(sizeMatch[1], 10);
+  return bytes > 0 ? bytes : null;
+}
+
+async function detectPdfMeta(url) {
+  if (!url || !url.trim()) return null;
+  const gdMatch = url.trim().match(/drive\.google\.com\/file\/d\/([^/?#&]+)/);
+  if (gdMatch) {
+    try {
+      const res = await fetch('https://drive.google.com/file/d/' + gdMatch[1] + '/preview', { signal: AbortSignal.timeout(20000) });
+      if (res.ok) {
+        const bytes = extractDriveSizeFromViewerHtml(await res.text());
+        if (bytes) return { size: formatFileSize(bytes), pages: 0 };
+      }
+    } catch { /* ignore CORS/network errors */ }
+    return null;
+  }
+  const target = normalizePdfUrl(url);
+  let bytes = null;
   try {
-    const res = await fetch(url, { headers: { Range: 'bytes=0-15360' } });
-    const text = await res.text();
-    const pagesMatch = text.match(/\/Type\s*\/Pages[^>]*\/Count\s+(\d+)/);
-    if (pagesMatch && pagesMatch[1]) {
-      const count = parseInt(pagesMatch[1], 10);
-      if (count > 0 && count < 500) return count;
+    const headRes = await fetch(target, { method: 'HEAD', signal: AbortSignal.timeout(15000) });
+    const len = headRes.headers.get('Content-Length');
+    if (len && parseInt(len, 10) > 0) bytes = parseInt(len, 10);
+  } catch { /* ignore CORS/network errors */ }
+  let pages = 0;
+  try {
+    const res = await fetch(target, { signal: AbortSignal.timeout(25000) });
+    if (res.ok) {
+      const buf = await res.arrayBuffer();
+      if (!bytes) bytes = buf.byteLength;
+      if (buf.byteLength >= 5 && new TextDecoder('latin1').decode(buf.slice(0, 5)) === '%PDF-') {
+        try {
+          const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/legacy/build/pdf.min.mjs');
+          const doc = await pdfjs.getDocument({ data: buf, disableWorker: true, isEvalSupported: false }).promise;
+          if (doc && typeof doc.numPages === 'number' && doc.numPages > 0) pages = doc.numPages;
+          if (typeof doc.destroy === 'function') doc.destroy();
+        } catch {
+          const text = new TextDecoder('latin1').decode(buf.slice(0, 16384));
+          const m = text.match(/\/Type\s*\/Pages[^>]*\/Count\s+(\d+)/);
+          if (m && m[1]) {
+            const c = parseInt(m[1], 10);
+            if (c > 0 && c < 500) pages = c;
+          }
+        }
+      }
     }
   } catch { /* ignore CORS/network errors */ }
-  return null;
+  if (!bytes) return null;
+  return { size: formatFileSize(bytes), pages };
 }
 
 function formatFileSize(bytes) {
@@ -795,14 +841,10 @@ function wireDocManagerEvents() {
   const pagesField = document.getElementById('doc-form-pages');
   async function tryAutoFetchFromUrl(url) {
     if (!url) return;
-    if (!sizeField.value) {
-      const size = await tryFetchFileSize(url);
-      if (size) sizeField.value = size;
-    }
-    if (!pagesField.value) {
-      const pages = await tryFetchPageCount(url);
-      if (pages) pagesField.value = pages;
-    }
+    const meta = await detectPdfMeta(url);
+    if (!meta) return;
+    if (!sizeField.value && meta.size) sizeField.value = meta.size;
+    if (!pagesField.value && meta.pages > 0) pagesField.value = String(meta.pages);
   }
   [previewUrl, downloadUrl].forEach(field => {
     if (!field) return;
@@ -813,6 +855,9 @@ function wireDocManagerEvents() {
       if (field.value.trim()) {
         setTimeout(() => tryAutoFetchFromUrl(field.value.trim()), 300);
       }
+    });
+    field.addEventListener('blur', () => {
+      if (!sizeField.value || !pagesField.value) tryAutoFetchFromUrl(field.value.trim());
     });
   });
 
@@ -825,7 +870,7 @@ function wireDocManagerEvents() {
     });
   });
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const titleFr = document.getElementById('doc-form-title-fr').value.trim();
@@ -838,6 +883,8 @@ function wireDocManagerEvents() {
       showToast(t('admin.requiredFieldsMissing'));
       return;
     }
+
+    if (!sizeField.value || !pagesField.value) await tryAutoFetchFromUrl(previewUrl || downloadUrl);
 
     const id = editingDocId || nextDocId(APP.db.documents);
     const existing = editingDocId ? APP.db.documents.find(d => d.id === editingDocId) : null;
